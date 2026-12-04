@@ -46,24 +46,20 @@ pnpm install
 
 ### 2. Configure environment
 
-```bash
-cp .env .env.local
-```
-
-Edit `.env.local` with your database credentials and site URL:
+`.env` is committed and holds the shared defaults. Set the project name there, since Docker Compose names the containers after it:
 
 ```env
 PROJECT_NAME='my-project'
+```
 
-DB_HOST='database'
-DB_NAME='database_name'
-DB_USER='database_user'
-DB_PASSWORD='database_password'
+Put your personal overrides (site URL, salts, mail settings) in `.env.local`, which is git-ignored and loaded after `.env`:
 
-WP_ENV='development'
+```env
 WP_HOME='http://127.0.0.1:8000'
 WP_SITEURL="${WP_HOME}/wp"
 ```
+
+With Docker, the database credentials come from `.env` only: Docker Compose reads that file, not `.env.local`, and passes the same `DB_*` values to MariaDB and WordPress. A `DB_*` line in `.env.local` is ignored.
 
 ### 3. Start the stack
 
@@ -77,10 +73,13 @@ The site is available at `http://127.0.0.1:8000`.
 
 **Without Docker:**
 
-Point your web server to the `public/` directory and configure your local database, then update `.env.local` accordingly:
+Point your web server to the `public/` directory and set your local database in `.env.local`:
 
 ```env
 DB_HOST='localhost'
+DB_NAME='my_project'
+DB_USER='root'
+DB_PASSWORD='secret'
 ```
 
 ### 4. Development

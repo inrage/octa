@@ -19,6 +19,10 @@ services:
       PHP_SENDMAIL_PATH: "/usr/sbin/ssmtp -t"
       #SSMTP_MAILHUB: host.docker.internal:1025
       SSMTP_MAILHUB: mailer:1025
+      DB_HOST: database
+      DB_NAME: $DB_NAME
+      DB_USER: $DB_USER
+      DB_PASSWORD: $DB_PASSWORD
     networks:
       - internal_network
   frontend:
