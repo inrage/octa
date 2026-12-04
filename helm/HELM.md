@@ -22,7 +22,7 @@ The following table lists the configurable parameters of the Octa chart and thei
 |-----------|-------------|---------|
 | `replicaCount` | Number of replicas | `1` |
 | `image.repository` | Image repository | `nginx` |
-| `image.tag` | Image tag | `""` (defaults to chart appVersion) |
+| `image.tag` | Image tag. Pin it per environment: empty means `latest`, re-pulled on every pod start with `pullPolicy: Always` | `""` (`latest`) |
 | `image.pullPolicy` | Image pull policy | `Always` |
 | `app.environment` | Application environment | `production` |
 
