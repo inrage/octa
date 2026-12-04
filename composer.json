@@ -82,6 +82,7 @@
         "acorn": {
             "providers": [
                 "App\\Providers\\AssetsServiceProvider",
+                "App\\Providers\\HooksServiceProvider",
                 "App\\Providers\\ThemeServiceProvider"
             ]
         },
