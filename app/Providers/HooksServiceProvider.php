@@ -58,7 +58,11 @@ class HooksServiceProvider extends ServiceProvider
                 continue;
             }
 
-            wp_clear_scheduled_hook($hook);
+            if (wp_clear_scheduled_hook($hook) === false) {
+                logger()->error("Unable to unschedule the {$hook} cron before rescheduling it");
+
+                continue;
+            }
 
             $scheduled = wp_schedule_event(time(), $recurrence, $hook, [], true);
 
@@ -69,14 +73,17 @@ class HooksServiceProvider extends ServiceProvider
 
         $previous = get_option(self::SCHEDULED_CRONS_OPTION, []);
         $previous = is_array($previous) ? $previous : [];
-        $current = array_keys($crons);
+        $tracked = array_keys($crons);
 
-        foreach (array_diff($previous, $current) as $hook) {
-            wp_clear_scheduled_hook($hook);
+        foreach (array_diff($previous, $tracked) as $hook) {
+            if (wp_clear_scheduled_hook($hook) === false) {
+                logger()->error("Unable to unschedule the removed {$hook} cron, retrying on the next request");
+                $tracked[] = $hook;
+            }
         }
 
-        if ($previous !== $current) {
-            update_option(self::SCHEDULED_CRONS_OPTION, $current, true);
+        if ($previous !== $tracked) {
+            update_option(self::SCHEDULED_CRONS_OPTION, $tracked, true);
         }
     }
 }
