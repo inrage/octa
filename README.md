@@ -59,7 +59,7 @@ WP_HOME='http://127.0.0.1:8000'
 WP_SITEURL="${WP_HOME}/wp"
 ```
 
-With Docker, the database credentials come from `.env` only: Docker Compose reads that file, not `.env.local`, and passes the same `DB_*` values to MariaDB and WordPress. A `DB_*` line in `.env.local` is ignored.
+With Docker, the database credentials come from `.env` only: Docker Compose reads that file, not `.env.local`, and passes the same `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` values to MariaDB and WordPress. These four are ignored in `.env.local`; other variables such as `DB_PREFIX` still apply from there.
 
 ### 3. Start the stack
 
