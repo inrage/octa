@@ -3,16 +3,9 @@
 namespace App\Hooks;
 
 use App\Attributes\Action;
-use App\Attributes\Filter;
 
 class BlockEditor
 {
-    #[Filter('should_load_separate_core_block_assets')]
-    public function loadCoreBlockAssetsTogether(): bool
-    {
-        return false;
-    }
-
     #[Action('init')]
     public function hideBlockDirectory(): void
     {
