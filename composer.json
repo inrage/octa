@@ -1,6 +1,6 @@
 {
     "name": "inrage/octa",
-    "description": "WordPress boilerplate with Composer, Bud, WordPress blocks composition, and an improved folder structure",
+    "description": "WordPress boilerplate built on Bedrock, Acorn, Vite and Tailwind CSS",
     "type": "project",
     "license": "MIT",
     "homepage": "https://github.com/inrage/octa",
@@ -24,10 +24,11 @@
         "bedrock",
         "sage",
         "acorn",
-        "bud",
+        "vite",
+        "tailwindcss",
         "blocks",
         "gutenberg",
-        "wpackagist"
+        "blade"
     ],
     "repositories": [
         {
@@ -53,7 +54,7 @@
         "roots/acorn-prettify": "^1.0",
         "roots/bedrock-autoloader": "^1.0",
         "roots/bedrock-disallow-indexing": "^2.0",
-        "roots/wordpress": "7.1.4",
+        "roots/wordpress": "7.1.5",
         "roots/wordpress-core-installer": "^4.0",
         "roots/wp-config": "1.0.0",
         "vlucas/phpdotenv": "^5.5",
@@ -82,6 +83,7 @@
         "acorn": {
             "providers": [
                 "App\\Providers\\AssetsServiceProvider",
+                "App\\Providers\\HooksServiceProvider",
                 "App\\Providers\\ThemeServiceProvider"
             ]
         },

@@ -46,7 +46,8 @@
       "customFontSize": false,
       "dropCap": false,
       "textTransform": true,
-      "fontWeight": true
+      "fontWeight": true,
+      "textAlign": true
     },
     "border": {
       "radius": true,

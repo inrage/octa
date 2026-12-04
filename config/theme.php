@@ -51,11 +51,6 @@ return [
          * @link https://wordpress.org/gutenberg/handbook/designers-developers/developers/themes/theme-support/#wide-alignment
          */
         'responsive-embeds',
-
-        /**
-         * @link https://developer.wordpress.org/themes/advanced-topics/customizer-api/#theme-support-in-sidebars
-         */
-        'customize-selective-refresh-widgets',
     ],
 
     /**
